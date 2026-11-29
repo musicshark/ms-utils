@@ -48,6 +48,7 @@ def db_locked_handler(max_retries, base_delay, err):
     is_locked = "database table is locked" in msg or "database is locked" in msg
         
     if is_busy or is_locked:
+        print(msg)
         for attempt in range(0, max_retries + 1):
             delay = base_delay * (2 ** (attempt - 1)) + random.uniform(0, base_delay)
             time.sleep(delay)

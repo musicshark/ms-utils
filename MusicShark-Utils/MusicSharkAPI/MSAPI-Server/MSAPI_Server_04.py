@@ -44,7 +44,7 @@ def init_db():
     
 #@app.route('/test', methods=['GET'])
 @app.route('/update_dbs/<username>/<day_id>/<session>/<UUID>', methods=['GET','POST'])
-def test(username, day_id, session, UUID):
+def update_user_dbs(username, day_id, session, UUID):
     incoming_data = request.get_json()
 
     try:
